@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>KUA Kecamatan Gondang | Informasi Pernikahan</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lightbox CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet"><!-- AOS Animation -->
+  <!-- Aos Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8fbf9;
+      color: #1e3625;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Navbar Responsif */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 40, 20, 0.08);
+      z-index: 1000;
+      padding: 0.8rem 1rem;
+      border-bottom: 3px solid #c99c47;
+    }
+
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #0b4d2e, #1d6e47);
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd966;
+      font-size: 1.5rem;
+    }
+
+    .logo-text h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0a3b24;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 0.7rem;
+      color: #6a8f7a;
+      font-weight: 500;
+      display: block;
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #0b4d2e;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 1001;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #254d34;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link.active {
+      color: #b8862a;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #c99c47;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Hero Section Responsif */
+    .hero {
+      margin-top: 75px;
+      background: linear-gradient(105deg, #f0faf4 0%, #e1f0e8 100%);
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, #c99c4730 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      background: #0b4d2e;
+      color: #ffd966;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid #e6b422;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0a3b24;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      color: #b47d2e;
+      border-bottom: 4px solid #c99c47;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #2d5a45;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item h3 {
+      font-size: 1.5rem;
+      color: #0b4d2e;
+      font-weight: 800;
+    }
+
+    .hero-image {
+      background: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover;
+      height: 300px;
+      border-radius: 40px 15px 40px 15px;
+      box-shadow: 0 30px 40px -20px #1d4a33;
+      border: 4px solid white;
+    }
+
+    /* Section Responsif */
+    .section {
+      padding: 3rem 1rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: #0a3b24;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title p {
+      color: #5b7f6b;
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .title-decoration {
+      width: 60px;
+      height: 4px;
+      background: #c99c47;
+      margin: 1rem auto;
+      border-radius: 4px;
+    }
+
+    /* Profil Section Responsif */
+    .profil-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .profil-text {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .profil-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+    }
+
+    .stat-box i {
+      font-size: 2rem;
+      color: #0b4d2e;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Services Grid Responsif */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 25px 10px 25px 10px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 15px 30px rgba(0, 30, 10, 0.05);
+      border: 1px solid #daf1e4;
+      text-align: center;
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: #e5f5ec;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 2rem;
+      color: #0b4d2e;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: #5a7867;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+      /* GALERI FOTO - Style baru */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,40,20,0.1);
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 15px 30px rgba(11,77,46,0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(11,77,46,0.9), transparent);
+      color: white;
+      padding: 1.5rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #c99c47;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    /* Filter buttons */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 2px solid #d4e6dd;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1e5a3a;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #0b4d2e;
+      border-color: #0b4d2e;
+      color: white;
+    }
+
+    /* Requirements Responsif */
+    .requirements {
+      background: #e9f3ee;
+      border-radius: 40px;
+      padding: 2rem 1.5rem;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .req-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .req-icon {
+      background: #0b4d2e;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd966;
+      font-size: 1.2rem;
+    }
+
+    /* Timeline Responsif */
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-time {
+      min-width: 100px;
+      background: #0b4d2e;
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .timeline-content {
+      background: white;
+      padding: 1.2rem 1.5rem;
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+      flex: 1;
+    }
+
+    .timeline-content h4 {
+      margin-bottom: 0.3rem;
+      color: #0b4d2e;
+    }
+
+    /* Dokumen Grid */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .doc-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.2rem;
+      text-align: center;
+      border: 1px solid #c7e0d5;
+    }
+
+    .doc-card i {
+      font-size: 2rem;
+      color: #c99c47;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Staff Grid Responsif */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+    }
+
+    .staff-card {
+      text-align: center;
+    }
+
+    .staff-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #c9e0d6;
+      margin: 0 auto 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #0b4d2e;
+      border: 4px solid #ffd966;
+    }
+
+    /* Contact Grid Responsif */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      background: white;
+      border-radius: 40px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,30,10,0.05);
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .contact-icon {
+      width: 45px;
+      height: 45px;
+      background: #e1f2e9;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #0b4d2e;
+    }
+
+    .map {
+      border-radius: 25px;
+      overflow: hidden;
+      height: 200px;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Footer Responsif */
+    footer {
+      background: #0a3221;
+      color: white;
+      padding: 2.5rem 1rem 1rem;
+      margin-top: 3rem;
+    }
+
+    .footer-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-logo i {
+      font-size: 2.2rem;
+      color: #ffd966;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links h4 {
+      color: #ffd966;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links a {
+      color: #c2e0d2;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2a5d43;
+      color: #9bbdac;
+      font-size: 0.9rem;
+    }
+
+    /* Floating button */
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0b4d2e;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 10px 25px #0b4d2e80;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 99;
+      border: 2px solid #ffd966;
+      text-decoration: none;
+    }
+
+    /* Media Queries */
+    @media screen and (max-width: 768px) {
+      /* Mobile Menu */
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        border-radius: 0 0 20px 20px;
+      }
+
+      .nav-menu.show {
+        display: flex;
+      }
+
+      .nav-link {
+        padding: 0.8rem 1rem;
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .nav-link:active {
+        background: #f0f8f3;
+      }
+
+      /* Hero Mobile */
+      .hero-container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        height: 250px;
+        order: -1;
+      }
+
+      .hero-stats {
+        justify-content: space-around;
+      }
+
+      /* Profil Mobile */
+      .profil-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Contact Mobile */
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Timeline Mobile */
+      .timeline-item {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .timeline-time {
+        width: fit-content;
+      }
+
+      /* Staff Mobile */
+      .staff-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .staff-photo {
+        width: 100px;
+        height: 100px;
+        font-size: 2.5rem;
+      }
+
+      /* Text adjustments */
+      .section {
+        padding: 2rem 1rem;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .stat-item h3 {
+        font-size: 1.2rem;
+      }
+
+      .staff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .req-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .logo-text span {
+        display: none;
+      }
+
+      .service-card {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    /* Utility */
+    img, video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-mosque"></i>
+        </div>
+        <div class="logo-text">
+          <h2>KUA Gondang</h2>
+          <span>Kantor Urusan Agama Kec. Gondang</span>
+        </div>
+      </div>
+      
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+        <li><a href="#profil" class="nav-link">Profil</a></li>
+        <li><a href="#layanan" class="nav-link">Layanan</a></li>
+        <li><a href="#galeri" class="nav-link">Galery</a></li>
+        <li><a href="#persyaratan" class="nav-link">Persyaratan</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="beranda">
+    <div class="hero-container">
+      <div data-aos="fade-right">
+        <div class="hero-badge">
+          <i class="fas fa-kaaba"></i> KUA Kecamatan Gondang
+        </div>
+        <h1>Nikah itu <span>mudah</span> kalau tahu caranya</h1>
+        <p>Informasi lengkap persyaratan, prosedur, biaya, dan jadwal layanan pernikahan di KUA Kecamatan Gondang. Kami siap melayani dengan sepenuh hati.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>500+</h3>
+            <span>Pasangan</span>
+          </div>
+          <div class="stat-item">
+            <h3>15 thn</h3>
+            <span>Pengalaman</span>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <span>Syari</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image" data-aos="fade-left" data-aos-delay="100"></div>
+    </div>
+  </section>
+
+  <!-- Profil Section -->
+  <section class="section" id="profil" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Profil KUA Gondang</h2>
+      <div class="title-decoration"></div>
+      <p>Melayani dengan profesional, kekeluargaan, dan sesuai syariat</p>
+    </div>
+    
+    <div class="profil-grid">
+      <div class="profil-text">
+        <p>Kantor Urusan Agama (KUA) Kecamatan Gondang berdiri sejak 1985 dan telah melayani ribuan pasangan yang ingin menikah secara sah menurut agama Islam dan negara. Kami berkomitmen memberikan pelayanan prima, transparan, dan ramah.</p>
+        <div style="margin-top: 1.5rem;">
+          <p><i class="fas fa-check-circle" style="color: #c99c47;"></i> Terakreditasi A oleh Kementerian Agama</p>
+          <p><i class="fas fa-check-circle" style="color: #c99c47;"></i> Penghulu berpengalaman dan tersertifikasi</p>
+          <p><i class="fas fa-check-circle" style="color: #c99c47;"></i> Proses cepat, biaya sesuai ketentuan</p>
+        </div>
+      </div>
+      
+      <div class="profil-stats">
+        <div class="stat-box">
+          <i class="fas fa-user-tie"></i>
+          <h4 style="margin: 0.5rem 0;">4 Penghulu</h4>
+          <p style="color: #5b7f6b;">Siap melayani akad</p>
+        </div>
+        <div class="stat-box">
+          <i class="fas fa-building"></i>
+          <h4 style="margin: 0.5rem 0;">Aula</h4>
+          <p style="color: #5b7f6b;">Kapasitas 50 org</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Section -->
+  <section class="section" id="layanan" style="background: #f0f8f3;" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Layanan Kami</h2>
+      <div class="title-decoration"></div>
+      <p>Berbagai layanan keagamaan dan administrasi</p>
+    </div>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-ring"></i></div>
+        <h3>Pendaftaran Nikah</h3>
+        <p>Pendaftaran dan pemeriksaan berkas pernikahan</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <h3>Kursus Pranikah</h3>
+        <p>Bimbingan calon pengantin selama 2 hari</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-certificate"></i></div>
+        <h3>Akta Nikah</h3>
+        <p>Penerbitan duplikat akta nikah (hilang/rusak)</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-quran"></i></div>
+        <h3>Isbat Nikah</h3>
+        <p>Pengesahan nikah yang belum tercatat</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-mosque"></i></div>
+        <h3>Rujuk</h3>
+        <p>Pendaftaran dan pencatatan rujuk</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Konsultasi Keluarga</h3>
+        <p>Konsultasi pernikahan dan keluarga sakinah</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI FOTO - Section Baru -->
+  <section class="section" id="galeri" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Galeri Kegiatan</h2>
+      <div class="title-decoration"></div>
+      <p>Dokumentasi akad nikah, kegiatan kursus, dan momen di KUA</p>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" onclick="filterGallery('semua')">Semua</button>
+      <button class="filter-btn" onclick="filterGallery('akad')">Akad Nikah</button>
+      <button class="filter-btn" onclick="filterGallery('kursus')">Bimbingan</button>
+      <button class="filter-btn" onclick="filterGallery('kegiatan')">Kegiatan</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Foto 1 -->
+      <div class="gallery-item" data-category="akad">
+        <a href="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-lightbox="kua-gallery" data-title="Akad Nikah di Aula KUA">
+          <img src="images/akad.webp" alt="Akad Nikah">
+          <span class="gallery-badge">Akad Nikah</span>
+          <div class="gallery-overlay">
+            <h4>Akad Nikah</h4>
+            <p>Pasangan Ahmad & Sarah</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Foto 2 -->
+      <div class="gallery-item" data-category="kursus">
+        <a href="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-lightbox="kua-gallery" data-title="Kursus Calon Pengantin">
+          <img src="images/bimbingan.jpg" alt="Kursus Pranikah">
+          <span class="gallery-badge">Kursus</span>
+          <div class="gallery-overlay">
+            <h4>Bimbingan Calon Pengantin</h4>
+            <p>Materi keluarga sakinah</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Foto 3 -->
+      <div class="gallery-item" data-category="kegiatan">
+        <a href="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-lightbox="kua-gallery" data-title="Prosesi Akad Nikah">
+          <img src="images/kegiatan2.jpg" alt="Prosesi Akad">
+          <span class="gallery-badge">Akad Nikah</span>
+          <div class="gallery-overlay">
+            <h4>Halal Bihalal</h4>
+            <p>Dihadiri elemen masyarakat</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Foto 4 -->
+      <div class="gallery-item" data-category="kegiatan">
+        <a href="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-lightbox="kua-gallery" data-title="Kantor KUA">
+          <img src="images/kegiatan.jpg" alt="Gedung KUA">
+          <span class="gallery-badge">Kegiatan</span>
+          <div class="gallery-overlay">
+            <h4>Gedung KUA</h4>
+            <p>Kantor pelayanan</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Foto 5 -->
+      <div class="gallery-item" data-category="kursus">
+        <a href="https://images.unsplash.com/photo-1550009158-9ebf69173e03?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-lightbox="kua-gallery" data-title="Sesi Tanya Jawab">
+          <img src="images/bimbingan2.jpg" alt="Sesi Kursus">
+          <span class="gallery-badge">Kursus</span>
+          <div class="gallery-overlay">
+            <h4>Sesi Tanya Jawab</h4>
+            <p>Konsultasi langsung</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Foto 6 -->
+      <div class="gallery-item" data-category="akad">
+        <a href="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" data-lightbox="kua-gallery" data-title="Foto Keluarga">
+          <img src="images/akad2.webp" alt="Foto Keluarga">
+          <span class="gallery-badge">Akad Nikah</span>
+          <div class="gallery-overlay">
+            <h4>Foto Keluarga</h4>
+            <p>Setelah akad nikah</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>  
+
+  <!-- Persyaratan Section -->
+  <section class="section" id="persyaratan" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Persyaratan Nikah</h2>
+      <div class="title-decoration"></div>
+      <p>Dokumen yang perlu disiapkan untuk pendaftaran</p>
+    </div>
+    
+    <div class="requirements">
+      <h3 style="color: #0b4d2e; margin-bottom: 1.5rem;">📋 Dokumen Wajib:</h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-icon"><i class="fas fa-id-card"></i></div>
+          <div>
+            <strong>KTP</strong><br>
+            Calon suami & istri
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon"><i class="fas fa-address-card"></i></div>
+          <div>
+            <strong>Kartu Keluarga</strong><br>
+            KK terbaru
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon"><i class="fas fa-calendar-alt"></i></div>
+          <div>
+            <strong>Akta Kelahiran</strong><br>
+            Asli + fotokopi
+          </div>
+        </div>
+         <div class="req-item">
+          <div class="req-icon"><i class="fas fa-calendar-alt"></i></div>
+          <div>
+            <strong>Surat Sehat</strong><br>
+            Dari puskesmas
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon"><i class="fas fa-file-signature"></i></div>
+          <div>
+            <strong>Pas Foto</strong><br>
+            4x6 latar biru (4 lbr)
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon"><i class="fas fa-passport"></i></div>
+          <div>
+            <strong>Surat Nikah Ortu</strong><br>
+            Fotokopi buku nikah
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon"><i class="fas fa-stamp"></i></div>
+          <div>
+            <strong>Surat Rekomendasi</strong><br>
+            Dari kelurahan
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal & Prosedur -->
+  <section class="section" style="background: white;" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Prosedur & Jadwal</h2>
+      <div class="title-decoration"></div>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">H-30</div>
+        <div class="timeline-content">
+          <h4>Pendaftaran</h4>
+          <p>Datang ke KUA dengan membawa persyaratan lengkap.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">H-20</div>
+        <div class="timeline-content">
+          <h4>Pemeriksaan Berkas</h4>
+          <p>Petugas memverifikasi kelengkapan dokumen.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">H-7</div>
+        <div class="timeline-content">
+          <h4>Kursus Calon Pengantin</h4>
+          <p>Bimbingan perkawinan selama 2 hari (wajib).</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">H-0</div>
+        <div class="timeline-content">
+          <h4>Akad Nikah</h4>
+          <p>Pelaksanaan akad di KUA atau lokasi yang disepakati.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div style="background: #e1f0e8; border-radius: 30px; padding: 1.5rem; margin-top: 2rem;">
+      <h4><i class="fas fa-clock" style="color: #c99c47;"></i> Jam Pelayanan:</h4>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+        <div>
+          <p><strong>Senin - Kamis</strong> : 08.00 - 15.00</p>
+          <p><strong>Jumat</strong> : 08.00 - 11.00</p>
+        </div>
+        <div>
+          <p><strong>Sabtu - Minggu</strong> : Tutup</p>
+          <p><strong>Istirahat</strong> : 12.00 - 13.00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff KUA -->
+  <section class="section" style="background: #ecf6f1;" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Petugas KUA</h2>
+      <div class="title-decoration"></div>
+    </div>
+    
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="staff-photo"><i class="fas fa-user-tie"></i></div>
+        <h4>Drs. H. Ahmad Fauzi</h4>
+        <p style="color: #c99c47;">Kepala KUA</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-photo"><i class="fas fa-user-graduate"></i></div>
+        <h4>Drs. Mahfudz Siddiq</h4>
+        <p style="color: #c99c47;">Penghulu Ahli</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-photo"><i class="fas fa-user-nurse"></i></div>
+        <h4>Dra. Siti Aisyah</h4>
+        <p style="color: #c99c47;">Penyuluh Agama</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-photo"><i class="fas fa-user"></i></div>
+        <h4>M. Nur Hidayat, S.Ag</h4>
+        <p style="color: #c99c47;">Pengadministrasi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak & Lokasi -->
+  <section class="section" id="kontak" data-aos="fade-up">
+    <div class="section-title">
+      <h2>Kontak & Lokasi</h2>
+    </div>
+    
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
+          <div>
+            <h4>Alamat</h4>
+            <p>Jl. Raya Gondang No. 45, Kec. Gondang, Kab. Sukabumi, Jawa Barat 43167</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Telepon</h4>
+            <p>(0266) 1234567</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p>kua.Gondang@kemenag.go.id</p>
+          </div>
+        </div>
+      </div>
+      
+   <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.5570671274954!2d111.84313497500109!3d-7.4034226926066244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e79cd50120e9ecd%3A0x6f7bd02f44107163!2sKUA%20Kecamatan%20Gondang!5e0!3m2!1sid!2sid!4v1773570840568!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <i class="fas fa-mosque"></i>
+        <p style="margin-top: 0.5rem;">KUA Kecamatan Gondang<br>Melayani dengan Hati</p>
+      </div>
+      <div class="footer-links">
+        <h4>Tautan</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#galery" >Galery</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Informasi</h4>
+        <ul>
+          <li><a href="#persyaratan">Persyaratan</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Jam Layanan</h4>
+        <p>Senin - Kamis: 08.00-15.00<br>Jumat: 08.00-11.00</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 KUA Kecamatan Gondang. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating button WhatsApp -->
+  <a href="https://wa.me/6281234567890" class="floating-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 50
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', function() {
+      navMenu.classList.toggle('show');
+    });
+
+    // Tutup menu saat klik link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        navMenu.classList.remove('show');
+        
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Active link berdasarkan scroll
+    window.addEventListener('scroll', function() {
+      const sections = document.querySelectorAll('section');
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = '#' + section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Filter Gallery
+    function filterGallery(category) {
+      const items = document.querySelectorAll('.gallery-item');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Update active button
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.toLowerCase().includes(category) || 
+            (category === 'semua' && btn.textContent === 'Semua')) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Filter items
+      items.forEach(item => {
+        if (category === 'semua' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+  </script>
+</body>
+</html>
